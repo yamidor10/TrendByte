@@ -80,7 +80,7 @@ export default function App() {
     setSeccionActiva(seccion)
     if (seccion === 'catalogo') {
       document.getElementById('seccion-catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    } else if (seccion === 'inicio') {
+    } else if (seccion === 'inicio' || seccion === 'admin') {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
