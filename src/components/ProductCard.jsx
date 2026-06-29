@@ -175,9 +175,8 @@ export default function ProductCard({ producto, nivelAlerta = 'normal', municipi
   return (
     <article
       id={`producto-card-${producto.sku}`}
-      className="glass-card group flex flex-col h-full overflow-hidden animate-fade-in"
-      onMouseEnter={() => setMostrarInfo(true)}
-      onMouseLeave={() => setMostrarInfo(false)}
+      className="glass-card group flex flex-col h-full overflow-hidden animate-fade-in cursor-pointer"
+      onClick={() => setMostrarInfo(!mostrarInfo)}
     >
       {/* ── Imagen del producto ─────────────────────────────────────────────── */}
       <div className="relative h-44 bg-gradient-to-br from-tb-surface2 to-tb-surface overflow-hidden">
@@ -266,7 +265,7 @@ export default function ProductCard({ producto, nivelAlerta = 'normal', municipi
         {/* Botón de compra */}
         <button
           id={`btn-comprar-${producto.sku}`}
-          onClick={handleComprar}
+          onClick={(e) => { e.stopPropagation(); handleComprar() }}
           disabled={sinStock || comprando}
           className={`mt-auto w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 ${
             sinStock

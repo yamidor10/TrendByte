@@ -172,7 +172,7 @@ export default function TrendBotChat({ clienteId = null }) {
       {/* ── Widget flotante ──────────────────────────────────────────────────── */}
       <div
         id="trendbotchat-widget"
-        className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3"
         role="complementary"
         aria-label="Chat con TrendBot"
       >
@@ -182,13 +182,12 @@ export default function TrendBotChat({ clienteId = null }) {
             abierto
               ? 'opacity-100 scale-100 pointer-events-auto'
               : 'opacity-0 scale-90 pointer-events-none'
-          }`}
-          style={{ width: '360px' }}
+          } w-[calc(100vw-2rem)] sm:w-[360px] max-w-[360px]`}
         >
           <div
             id="trendbotchat-ventana"
             className="glass-card flex flex-col overflow-hidden"
-            style={{ height: '520px', maxHeight: '80vh' }}
+            style={{ height: '70vh', maxHeight: '520px' }}
           >
             {/* ── Cabecera del chat ─────────────────────────────────────── */}
             <div className="flex items-center justify-between p-4 border-b border-tb-border bg-gradient-to-r from-tb-surface2 to-tb-surface flex-shrink-0">

@@ -85,7 +85,12 @@
   .glass-card:hover {
     @apply border-tb-border2;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transform: translateY(-2px);
+  }
+
+  @media (hover: hover) {
+    .glass-card:hover {
+      transform: translateY(-2px);
+    }
   }
 
   /* ── Botón primario con gradiente ───────────────────────────────────────── */
@@ -241,5 +246,25 @@
   .border-glow-purple {
     border-color: rgba(139, 92, 246, 0.5);
     box-shadow: 0 0 15px rgba(139, 92, 246, 0.2), inset 0 0 15px rgba(139, 92, 246, 0.05);
+  }
+}
+
+/* ─── Optimizaciones para dispositivos táctiles (móvil) ──────────────────── */
+button, a, [role="button"], select, input, textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Evitar que el hover se pegue en móvil en botones */
+@media (hover: none) {
+  .btn-primary:hover {
+    transform: none;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
   }
 }
