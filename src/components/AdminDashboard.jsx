@@ -114,21 +114,63 @@ export default function AdminDashboard({ onLogout }) {
           <p className="text-sm text-tb-muted mt-1">Gestiona el catálogo de TrendByte</p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button onClick={handleNuevoProducto} className="btn-primary text-sm py-2">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button onClick={handleNuevoProducto} className="btn-primary text-sm py-2 min-h-[44px]">
             <Plus className="w-4 h-4" /> Nuevo Producto
           </button>
-          <button onClick={cargarProductos} className="btn-secondary text-sm py-2 p-2" title="Actualizar">
+          <button onClick={cargarProductos} className="btn-secondary text-sm py-2 px-3 min-h-[44px]" title="Actualizar">
             <RefreshCw className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
           </button>
-          <button onClick={onLogout} className="btn-secondary text-sm py-2 border-red-500/20 hover:border-red-500 hover:text-red-400">
+          <button onClick={onLogout} className="btn-secondary text-sm py-2 min-h-[44px] border-red-500/20 hover:border-red-500 hover:text-red-400">
             <LogOut className="w-4 h-4" /> Salir
           </button>
         </div>
       </div>
 
-      {/* ── Tabla de Productos ────────────────────────────────────────────── */}
-      <div className="glass-card overflow-x-auto">
+      {/* ── Lista de Productos (cards en móvil, tabla en desktop) ─────────── */}
+      
+      {/* Vista Móvil: Tarjetas */}
+      <div className="sm:hidden space-y-3">
+        {productos.length === 0 && !cargando && (
+          <div className="glass-card p-8 text-center text-tb-muted">
+            No hay productos registrados en la base de datos.
+          </div>
+        )}
+        {productos.map(prod => (
+          <div key={prod.sku} className="glass-card p-4 space-y-3">
+            <div className="flex items-start justify-between">
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-tb-text text-sm truncate">{prod.nombre}</p>
+                <p className="font-mono text-[10px] text-tb-faint mt-0.5">{prod.sku}</p>
+              </div>
+              <span className="badge-cyan ml-2 flex-shrink-0">{prod.categoria}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-lg font-bold text-tb-text">${prod.precio?.toLocaleString()}</span>
+              <span className={`text-sm font-semibold ${prod.stock_disponible < 5 ? 'text-red-400' : 'text-emerald-400'}`}>
+                Stock: {prod.stock_disponible}
+              </span>
+            </div>
+            <div className="flex gap-2 pt-1">
+              <button
+                onClick={() => handleEditar(prod)}
+                className="flex-1 flex items-center justify-center gap-2 min-h-[44px] text-sm text-tb-muted bg-tb-surface2 rounded-lg border border-tb-border active:bg-tb-cyan/10 active:text-tb-cyan transition-colors"
+              >
+                <Edit2 className="w-4 h-4" /> Editar
+              </button>
+              <button
+                onClick={() => handleEliminar(prod.sku)}
+                className="flex-1 flex items-center justify-center gap-2 min-h-[44px] text-sm text-tb-muted bg-tb-surface2 rounded-lg border border-red-500/20 active:bg-red-500/10 active:text-red-400 transition-colors"
+              >
+                <Trash2 className="w-4 h-4" /> Eliminar
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Vista Desktop: Tabla */}
+      <div className="hidden sm:block glass-card overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-tb-border bg-tb-surface2/50 text-xs text-tb-muted uppercase tracking-wider">
@@ -153,17 +195,17 @@ export default function AdminDashboard({ onLogout }) {
                 <td className="p-4 font-mono text-xs text-tb-faint">{prod.sku}</td>
                 <td className="p-4 font-medium text-tb-text">{prod.nombre}</td>
                 <td className="p-4"><span className="badge-cyan">{prod.categoria}</span></td>
-                <td className="p-4 text-tb-text">${prod.precio.toLocaleString()}</td>
+                <td className="p-4 text-tb-text">${prod.precio?.toLocaleString()}</td>
                 <td className="p-4">
                   <span className={prod.stock_disponible < 5 ? 'text-red-400 font-bold' : 'text-emerald-400'}>
                     {prod.stock_disponible}
                   </span>
                 </td>
                 <td className="p-4 text-right flex justify-end gap-2">
-                  <button onClick={() => handleEditar(prod)} className="p-1.5 text-tb-muted hover:text-tb-cyan bg-tb-surface2 rounded-lg transition-colors" title="Editar">
+                  <button onClick={() => handleEditar(prod)} className="p-2 text-tb-muted hover:text-tb-cyan bg-tb-surface2 rounded-lg transition-colors" title="Editar">
                     <Edit2 className="w-4 h-4" />
                   </button>
-                  <button onClick={() => handleEliminar(prod.sku)} className="p-1.5 text-tb-muted hover:text-red-400 bg-tb-surface2 rounded-lg transition-colors" title="Eliminar">
+                  <button onClick={() => handleEliminar(prod.sku)} className="p-2 text-tb-muted hover:text-red-400 bg-tb-surface2 rounded-lg transition-colors" title="Eliminar">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </td>
@@ -190,31 +232,31 @@ export default function AdminDashboard({ onLogout }) {
               <form id="prod-form" onSubmit={handleGuardar} className="space-y-4">
                 <div>
                   <label className="block text-xs text-tb-muted mb-1">SKU</label>
-                  <input required value={formData.sku} onChange={e => setFormData({...formData, sku: e.target.value})} disabled={!!productoEditando} className="input-modern bg-tb-surface2" placeholder="TB-CAT-001" />
+                  <input required value={formData.sku} onChange={e => setFormData({...formData, sku: e.target.value})} disabled={!!productoEditando} className="input-modern bg-tb-surface2 min-h-[48px] text-base sm:text-sm" placeholder="TB-CAT-001" />
                 </div>
                 <div>
                   <label className="block text-xs text-tb-muted mb-1">Nombre</label>
-                  <input required value={formData.nombre} onChange={e => setFormData({...formData, nombre: e.target.value})} className="input-modern bg-tb-surface2" placeholder="Nombre del producto" />
+                  <input required value={formData.nombre} onChange={e => setFormData({...formData, nombre: e.target.value})} className="input-modern bg-tb-surface2 min-h-[48px] text-base sm:text-sm" placeholder="Nombre del producto" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs text-tb-muted mb-1">Precio (COP)</label>
-                    <input required type="number" min="0" value={formData.precio} onChange={e => setFormData({...formData, precio: e.target.value})} className="input-modern bg-tb-surface2" placeholder="100000" />
+                    <input required type="number" min="0" value={formData.precio} onChange={e => setFormData({...formData, precio: e.target.value})} className="input-modern bg-tb-surface2 min-h-[48px] text-base sm:text-sm" placeholder="100000" />
                   </div>
                   <div>
                     <label className="block text-xs text-tb-muted mb-1">Stock</label>
-                    <input required type="number" min="0" value={formData.stock_disponible} onChange={e => setFormData({...formData, stock_disponible: e.target.value})} className="input-modern bg-tb-surface2" placeholder="10" />
+                    <input required type="number" min="0" value={formData.stock_disponible} onChange={e => setFormData({...formData, stock_disponible: e.target.value})} className="input-modern bg-tb-surface2 min-h-[48px] text-base sm:text-sm" placeholder="10" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-xs text-tb-muted mb-1">Categoría</label>
-                  <select required value={formData.categoria} onChange={e => setFormData({...formData, categoria: e.target.value})} className="input-modern bg-tb-surface2 cursor-pointer">
+                  <select required value={formData.categoria} onChange={e => setFormData({...formData, categoria: e.target.value})} className="input-modern bg-tb-surface2 cursor-pointer min-h-[48px] text-base sm:text-sm">
                     {categorias.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs text-tb-muted mb-1">Descripción</label>
-                  <textarea required rows={3} value={formData.descripcion} onChange={e => setFormData({...formData, descripcion: e.target.value})} className="input-modern bg-tb-surface2 resize-none" placeholder="Descripción detallada..." />
+                  <textarea required rows={3} value={formData.descripcion} onChange={e => setFormData({...formData, descripcion: e.target.value})} className="input-modern bg-tb-surface2 resize-none min-h-[80px] text-base sm:text-sm" placeholder="Descripción detallada..." />
                 </div>
               </form>
             </div>

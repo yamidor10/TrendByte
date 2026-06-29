@@ -267,7 +267,7 @@ export default function ProductCard({ producto, nivelAlerta = 'normal', municipi
           id={`btn-comprar-${producto.sku}`}
           onClick={(e) => { e.stopPropagation(); handleComprar() }}
           disabled={sinStock || comprando}
-          className={`mt-auto w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 ${
+          className={`mt-auto w-full flex items-center justify-center gap-2 py-3 sm:py-2.5 px-4 rounded-xl text-sm font-semibold transition-all duration-300 min-h-[48px] sm:min-h-0 relative z-10 ${
             sinStock
               ? 'bg-tb-surface2 text-tb-faint cursor-not-allowed border border-tb-border'
               : compraOk

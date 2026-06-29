@@ -261,13 +261,13 @@ export default function Catalogo({ municipioUsuario = 'Pasto' }) {
         </div>
 
         {/* Fila 2: Filtros de categoría (pills) */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 sm:gap-2">
           {categorias.map(cat => (
             <button
               key={cat}
               id={`catalogo-filtro-${cat.toLowerCase().replace(/\s+/g, '-')}`}
               onClick={() => setCategoriaFiltro(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+              className={`px-4 py-2.5 sm:px-3.5 sm:py-1.5 rounded-full text-sm sm:text-xs font-medium transition-all duration-200 min-h-[44px] sm:min-h-0 ${
                 categoriaFiltro === cat
                   ? 'bg-gradient-to-r from-tb-cyan to-tb-purple text-white shadow-cyan'
                   : 'bg-tb-surface border border-tb-border text-tb-muted hover:border-tb-border2 hover:text-tb-text'

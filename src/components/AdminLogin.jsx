@@ -39,8 +39,8 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 animate-fade-in">
-      <div className="glass-card w-full max-w-md p-8 relative overflow-hidden">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-8 animate-fade-in">
+      <div className="glass-card w-full max-w-md p-6 sm:p-8 relative overflow-hidden">
         {/* Glow de fondo */}
         <div className="absolute -top-20 -right-20 w-40 h-40 bg-tb-cyan/20 blur-3xl rounded-full" />
         <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-tb-purple/20 blur-3xl rounded-full" />
@@ -73,9 +73,10 @@ export default function AdminLogin() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="input-modern pl-10"
+                  className="input-modern pl-10 min-h-[48px] text-base sm:text-sm"
                   placeholder="admin@trendbyte.com"
                   disabled={cargando}
+                  autoComplete="email"
                 />
               </div>
             </div>
@@ -91,9 +92,10 @@ export default function AdminLogin() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input-modern pl-10"
+                  className="input-modern pl-10 min-h-[48px] text-base sm:text-sm"
                   placeholder="••••••••"
                   disabled={cargando}
+                  autoComplete="current-password"
                 />
               </div>
             </div>
@@ -101,7 +103,7 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={cargando || !email || !password}
-              className="w-full btn-primary justify-center mt-6"
+              className="w-full btn-primary justify-center mt-6 min-h-[48px] text-base sm:text-sm"
             >
               {cargando ? (
                 <>

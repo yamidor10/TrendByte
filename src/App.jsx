@@ -311,7 +311,7 @@ export default function App() {
             {/* Enlace Admin - visible y accesible */}
             <button 
               onClick={() => setShowAdmin(true)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-tb-border bg-tb-surface/50 text-sm font-medium text-tb-muted hover:text-tb-cyan hover:border-tb-cyan/50 transition-all"
+              className="flex items-center gap-2 px-5 py-3 sm:px-4 sm:py-2 rounded-lg border border-tb-border bg-tb-surface/50 text-sm font-medium text-tb-muted hover:text-tb-cyan hover:border-tb-cyan/50 active:bg-tb-cyan/10 active:text-tb-cyan transition-all min-h-[48px]"
             >
               <Shield className="w-4 h-4" />
               Administrar Catálogo
@@ -332,14 +332,14 @@ export default function App() {
       {showAdmin && (
         <div className="fixed inset-0 z-[9999] bg-tb-bg/95 backdrop-blur-md overflow-y-auto">
           {/* Botón cerrar */}
-          <div className="sticky top-0 z-10 flex justify-between items-center px-6 py-4 bg-tb-bg/80 backdrop-blur-sm border-b border-tb-border">
-            <h2 className="text-lg font-bold text-tb-text flex items-center gap-2">
+          <div className="sticky top-0 z-10 flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 bg-tb-bg/80 backdrop-blur-sm border-b border-tb-border">
+            <h2 className="text-base sm:text-lg font-bold text-tb-text flex items-center gap-2">
               <Shield className="w-5 h-5 text-tb-cyan" />
               Panel de Administración
             </h2>
             <button
               onClick={() => setShowAdmin(false)}
-              className="px-4 py-2 rounded-lg border border-tb-border text-sm text-tb-muted hover:text-red-400 hover:border-red-400/50 transition-all"
+              className="px-3 sm:px-4 py-2 rounded-lg border border-tb-border text-sm text-tb-muted hover:text-red-400 hover:border-red-400/50 active:bg-red-500/10 transition-all min-h-[44px]"
             >
               ✕ Cerrar
             </button>
