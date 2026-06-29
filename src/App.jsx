@@ -61,33 +61,45 @@ export default function App() {
   const [seccionActiva,  setSeccionActiva]  = useState('inicio')
   const [municipioUsuario]                  = useState('Pasto')
   const [session, setSession] = useState(null)
+  const [showAdmin, setShowAdmin] = useState(false)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-    })
+    let subscription = null
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-    })
+    try {
+      supabase.auth.getSession().then(({ data }) => {
+        setSession(data?.session ?? null)
+      }).catch(() => {
+        setSession(null)
+      })
 
-    return () => subscription.unsubscribe()
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        setSession(session)
+      })
+      subscription = data?.subscription
+    } catch (err) {
+      console.warn('[TrendByte] Auth no disponible:', err.message)
+      setSession(null)
+    }
+
+    return () => {
+      if (subscription) subscription.unsubscribe()
+    }
   }, [])
 
   const navegarA = (seccion) => {
     setSeccionActiva(seccion)
     if (seccion === 'catalogo') {
       document.getElementById('seccion-catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    } else if (seccion === 'inicio' || seccion === 'admin') {
+    } else if (seccion === 'inicio') {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
   const handleLogout = async () => {
     await supabase.auth.signOut()
-    setSeccionActiva('inicio')
+    setSession(null)
+    setShowAdmin(false)
   }
 
   return (
@@ -97,17 +109,10 @@ export default function App() {
       <Navbar seccionActiva={seccionActiva} onNavegar={navegarA} />
 
       {/* ── Contenido principal ─────────────────────────────────────────────── */}
-      <main className="pt-16">
-        {seccionActiva === 'admin' ? (
-          session ? (
-            <AdminDashboard onLogout={handleLogout} />
-          ) : (
-            <AdminLogin />
-          )
-        ) : (
-          <>
-            {/* ══ SECCIÓN HERO ════════════════════════════════════════════════════ */}
-            <section
+      <main>
+
+        {/* ══ SECCIÓN HERO ════════════════════════════════════════════════════ */}
+        <section
           id="seccion-inicio"
           className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
         >
@@ -285,16 +290,14 @@ export default function App() {
             <Catalogo municipioUsuario={municipioUsuario} />
           </div>
         </section>
-        
-          </>
-        )}
+
       </main>
 
       {/* ── Footer ──────────────────────────────────────────────────────────── */}
       <footer className="border-t border-tb-border bg-tb-surface/30 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            {/* Logo + tagline */}
+          <div className="flex flex-col items-center gap-4">
+            {/* Logo */}
             <div className="flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-tb-cyan to-tb-purple flex items-center justify-center">
                 <Zap className="w-4 h-4 text-white" strokeWidth={2.5} />
@@ -305,26 +308,53 @@ export default function App() {
               </span>
             </div>
 
+            {/* Enlace Admin - visible y accesible */}
+            <button 
+              onClick={() => setShowAdmin(true)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-tb-border bg-tb-surface/50 text-sm font-medium text-tb-muted hover:text-tb-cyan hover:border-tb-cyan/50 transition-all"
+            >
+              <Shield className="w-4 h-4" />
+              Administrar Catálogo
+            </button>
+
             {/* Info central */}
             <p className="text-xs text-tb-faint text-center">
               © 2026 TrendByte — Electrónicos con IA para Nariño, Colombia
             </p>
-
-            {/* Enlace Admin */}
-            <button 
-              onClick={() => navegarA('admin')}
-              className="text-xs font-medium text-tb-faint hover:text-tb-cyan transition-colors"
-            >
-              Administrar Catálogo
-            </button>
-
-
           </div>
         </div>
       </footer>
 
       {/* ── Widget TrendBotChat (siempre visible) ───────────────────────────── */}
       <TrendBotChat clienteId={null} />
+
+      {/* ── Modal Admin (se abre encima de todo) ──────────────────────────── */}
+      {showAdmin && (
+        <div className="fixed inset-0 z-[9999] bg-tb-bg/95 backdrop-blur-md overflow-y-auto">
+          {/* Botón cerrar */}
+          <div className="sticky top-0 z-10 flex justify-between items-center px-6 py-4 bg-tb-bg/80 backdrop-blur-sm border-b border-tb-border">
+            <h2 className="text-lg font-bold text-tb-text flex items-center gap-2">
+              <Shield className="w-5 h-5 text-tb-cyan" />
+              Panel de Administración
+            </h2>
+            <button
+              onClick={() => setShowAdmin(false)}
+              className="px-4 py-2 rounded-lg border border-tb-border text-sm text-tb-muted hover:text-red-400 hover:border-red-400/50 transition-all"
+            >
+              ✕ Cerrar
+            </button>
+          </div>
+
+          {/* Contenido: Login o Dashboard */}
+          <div className="p-4">
+            {session ? (
+              <AdminDashboard onLogout={handleLogout} />
+            ) : (
+              <AdminLogin />
+            )}
+          </div>
+        </div>
+      )}
 
     </div>
   )
