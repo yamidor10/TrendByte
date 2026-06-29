@@ -174,12 +174,29 @@ ALTER TABLE inventario_productos  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE historial_compras     ENABLE ROW LEVEL SECURITY;
 ALTER TABLE interacciones_chatbot ENABLE ROW LEVEL SECURITY;
 
--- ─── Políticas para inventario_productos (lectura pública) ───────────────────
+-- ─── Políticas para inventario_productos ───────────────────────────────────────
 -- El catálogo es público: cualquier visitante puede ver los productos
 CREATE POLICY "Productos visibles para todos"
     ON inventario_productos
     FOR SELECT
     USING (true);
+
+-- Solo administradores (usuarios autenticados) pueden modificar el catálogo
+CREATE POLICY "Admins pueden insertar productos"
+    ON inventario_productos
+    FOR INSERT
+    WITH CHECK (auth.role() = 'authenticated');
+
+CREATE POLICY "Admins pueden actualizar productos"
+    ON inventario_productos
+    FOR UPDATE
+    USING (auth.role() = 'authenticated')
+    WITH CHECK (auth.role() = 'authenticated');
+
+CREATE POLICY "Admins pueden eliminar productos"
+    ON inventario_productos
+    FOR DELETE
+    USING (auth.role() = 'authenticated');
 
 -- ─── Políticas para clientes (lectura propia) ────────────────────────────────
 -- Los clientes solo pueden ver y modificar su propio registro

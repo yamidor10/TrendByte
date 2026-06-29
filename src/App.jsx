@@ -13,13 +13,16 @@
  * ══════════════════════════════════════════════════════════════════════════════
  */
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   Zap, Shield, Truck, Cpu, Star, MapPin, Award, ChevronDown
 } from 'lucide-react'
-import Navbar        from './components/Navbar.jsx'
-import Catalogo      from './components/Catalogo.jsx'
-import TrendBotChat  from './components/TrendBotChat.jsx'
+import Navbar          from './components/Navbar.jsx'
+import Catalogo        from './components/Catalogo.jsx'
+import TrendBotChat    from './components/TrendBotChat.jsx'
+import AdminLogin      from './components/AdminLogin.jsx'
+import AdminDashboard  from './components/AdminDashboard.jsx'
+import { supabase }    from './supabaseClient.js'
 
 // ─── Tarjeta de estadística / KPI ─────────────────────────────────────────────
 const StatCard = ({ icono: Icono, valor, label, color }) => (
@@ -57,6 +60,21 @@ const FeatureCard = ({ icono: Icono, titulo, descripcion, color }) => (
 export default function App() {
   const [seccionActiva,  setSeccionActiva]  = useState('inicio')
   const [municipioUsuario]                  = useState('Pasto')
+  const [session, setSession] = useState(null)
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session)
+    })
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session)
+    })
+
+    return () => subscription.unsubscribe()
+  }, [])
 
   const navegarA = (seccion) => {
     setSeccionActiva(seccion)
@@ -67,6 +85,11 @@ export default function App() {
     }
   }
 
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    setSeccionActiva('inicio')
+  }
+
   return (
     <div className="min-h-screen bg-tb-bg">
 
@@ -74,10 +97,17 @@ export default function App() {
       <Navbar seccionActiva={seccionActiva} onNavegar={navegarA} />
 
       {/* ── Contenido principal ─────────────────────────────────────────────── */}
-      <main>
-
-        {/* ══ SECCIÓN HERO ════════════════════════════════════════════════════ */}
-        <section
+      <main className="pt-16">
+        {seccionActiva === 'admin' ? (
+          session ? (
+            <AdminDashboard onLogout={handleLogout} />
+          ) : (
+            <AdminLogin />
+          )
+        ) : (
+          <>
+            {/* ══ SECCIÓN HERO ════════════════════════════════════════════════════ */}
+            <section
           id="seccion-inicio"
           className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
         >
@@ -255,7 +285,9 @@ export default function App() {
             <Catalogo municipioUsuario={municipioUsuario} />
           </div>
         </section>
-
+        
+          </>
+        )}
       </main>
 
       {/* ── Footer ──────────────────────────────────────────────────────────── */}
@@ -277,6 +309,15 @@ export default function App() {
             <p className="text-xs text-tb-faint text-center">
               © 2026 TrendByte — Electrónicos con IA para Nariño, Colombia
             </p>
+
+            {/* Enlace Admin */}
+            <button 
+              onClick={() => navegarA('admin')}
+              className="text-xs font-medium text-tb-faint hover:text-tb-cyan transition-colors"
+            >
+              Administrar Catálogo
+            </button>
+
 
           </div>
         </div>
