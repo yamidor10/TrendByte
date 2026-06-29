@@ -1,0 +1,38 @@
+# ═══════════════════════════════════════════════════
+#  TrendByte — Configuración de Despliegue en Netlify
+# ═══════════════════════════════════════════════════
+
+[build]
+  # Comando de construcción del proyecto
+  command = "npm run build"
+  # Directorio de salida del build (donde Netlify sirve los archivos)
+  publish = "dist"
+  # Directorio base del proyecto
+  base = "."
+
+[build.environment]
+  # Versión de Node.js a usar en el build de Netlify
+  NODE_VERSION = "20"
+
+# ── Redirección SPA ─────────────────────────────────
+# Redirige todas las rutas al index.html para que React Router
+# maneje la navegación del lado del cliente
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ── Cabeceras de Seguridad ──────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# ── Cache de Assets Estáticos ───────────────────────
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

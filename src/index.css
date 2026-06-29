@@ -1,0 +1,245 @@
+/**
+ * ══════════════════════════════════════════════════════════════════════════════
+ *  TrendByte — Estilos Globales
+ *  Archivo: src/index.css
+ *
+ *  Directivas de Tailwind CSS + estilos base personalizados para TrendByte.
+ *  Incluye: scrollbar, selección de texto, animaciones de entrada y
+ *  componentes de utilidad globales.
+ * ══════════════════════════════════════════════════════════════════════════════
+ */
+
+/* ─── Directivas de Tailwind ──────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Variables CSS Globales ──────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --color-bg:       #0a0a0f;
+    --color-surface:  #12121a;
+    --color-surface2: #1a1a2e;
+    --color-cyan:     #06b6d4;
+    --color-purple:   #8b5cf6;
+    --color-text:     #f1f5f9;
+    --color-muted:    #94a3b8;
+    --radius-card:    1rem;
+    --transition-std: all 0.2s ease;
+  }
+
+  /* Fondo base y tipografía global */
+  html {
+    @apply bg-tb-bg text-tb-text font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-tb-bg text-tb-text antialiased;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 0%, rgba(6, 182, 212, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 10%, rgba(139, 92, 246, 0.06) 0%, transparent 60%);
+  }
+
+  /* Selección de texto con colores de marca */
+  ::selection {
+    background-color: rgba(6, 182, 212, 0.3);
+    color: #f1f5f9;
+  }
+}
+
+/* ─── Scrollbar personalizada ─────────────────────────────────────────────── */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #12121a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(6, 182, 212, 0.4);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.7);
+  }
+}
+
+/* ─── Componentes de utilidad reutilizables ───────────────────────────────── */
+@layer components {
+
+  /* ── Tarjeta Glass (Glassmorphism) ──────────────────────────────────────── */
+  .glass-card {
+    @apply bg-tb-surface border border-tb-border rounded-2xl;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: var(--transition-std);
+  }
+
+  .glass-card:hover {
+    @apply border-tb-border2;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* ── Botón primario con gradiente ───────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm;
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    color: white;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 25px rgba(6, 182, 212, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(6, 182, 212, 0.2);
+  }
+
+  /* ── Botón secundario (outline) ─────────────────────────────────────────── */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm;
+    @apply border border-tb-border2 text-tb-muted;
+    background: rgba(255, 255, 255, 0.04);
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    @apply border-tb-cyan text-tb-text;
+    background: rgba(6, 182, 212, 0.08);
+  }
+
+  /* ── Badge de categoría ─────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-cyan {
+    @apply badge;
+    background: rgba(6, 182, 212, 0.15);
+    color: #06b6d4;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+
+  .badge-purple {
+    @apply badge;
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+  }
+
+  .badge-green {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .badge-yellow {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .badge-red {
+    @apply badge;
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  /* ── Input moderno ──────────────────────────────────────────────────────── */
+  .input-modern {
+    @apply w-full px-4 py-3 rounded-xl text-sm text-tb-text;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .input-modern::placeholder {
+    color: #475569;
+  }
+
+  .input-modern:focus {
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* ── Indicador de estado IA ─────────────────────────────────────────────── */
+  .ai-status-dot {
+    @apply w-2 h-2 rounded-full bg-tb-success;
+    animation: pulseSoft 2s ease-in-out infinite;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+  }
+
+  /* ── Skeleton loader ────────────────────────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeletonShimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  /* ── Gradiente de texto ─────────────────────────────────────────────────── */
+  .text-gradient {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ─── Animaciones globales adicionales ────────────────────────────────────── */
+@layer utilities {
+  @keyframes skeletonShimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  /* Clase de utilidad para ocultar scrollbar pero mantener funcionalidad */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Glow decorativo en bordes */
+  .border-glow-cyan {
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2), inset 0 0 15px rgba(6, 182, 212, 0.05);
+  }
+
+  .border-glow-purple {
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2), inset 0 0 15px rgba(139, 92, 246, 0.05);
+  }
+}
